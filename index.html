@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Two Month</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(circle at center, #3a1a4f, #1a0d26);
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Creepster', cursive;
+        color: white;
+    }
+    .door {
+        width: 200px;
+        height: 350px;
+        background: linear-gradient(#5d3b6b, #2a1235);
+        border: 5px solid #c0a0d0;
+        border-radius: 5px;
+        position: relative;
+        cursor: pointer;
+        box-shadow: 0 0 20px rgba(255,255,255,0.2);
+        transition: transform 2s ease;
+    }
+    .door.open {
+        transform: rotateY(120deg);
+    }
+    .message {
+        position: absolute;
+        text-align: center;
+        font-size: 3rem;
+        top: 40%;
+        opacity: 0;
+        animation: fadeIn 2s forwards 2s;
+    }
+    @keyframes fadeIn {
+        to {opacity: 1;}
+    }
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+    }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+<div class="door" id="door"></div>
+<div class="message">Happy Two Month</div>
+
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/10/12/audio_f5b7efdf5d.mp3?filename=music-box-creepy-121765.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    // Door opening
+    const door = document.getElementById('door');
+    const music = document.getElementById('music');
+
+    door.addEventListener('click', () => {
+        door.classList.add('open');
+        music.play();
+    });
+
+    // Particles effect
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particlesArray = [];
+
+    class Particle {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 3;
+            this.speedX = (Math.random() * 0.5) - 0.25;
+            this.speedY = (Math.random() * 0.5) - 0.25;
+        }
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+            if (this.size > 0.2) this.size -= 0.01;
+        }
+        draw() {
+            ctx.fillStyle = '#c0a0ff';
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+
+    function init() {
+        particlesArray = [];
+        for (let i = 0; i < 200; i++) {
+            particlesArray.push(new Particle());
+        }
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particlesArray.length; i++) {
+            particlesArray[i].update();
+            particlesArray[i].draw();
+        }
+        requestAnimationFrame(animate);
+    }
+
+    init();
+    animate();
+</script>
+
+</body>
+</html>
